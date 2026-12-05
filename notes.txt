@@ -1,0 +1,10 @@
+
++ Notes
++ conosce lingue
++ buona aderenza formattazione JSON
++ molto leggero(circa 550MB utilizzando quantizzazione 4bit(Q4_K_M))
++ ....
+
+pip install ollama
+pip install PySide6
+[]
