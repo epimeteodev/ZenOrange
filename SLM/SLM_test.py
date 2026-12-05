@@ -1,11 +1,19 @@
 import ollama
 
-MODEL_NAME = "hf.co/unsloth/Qwen3.5-0.8B-GGUF:Q4_K_M"
+MODEL_NAME = "gemma3:1b"
 
-def responseTest(msg):
-    response = ollama.chat(model=MODEL_NAME, messages=[{"role": "user", "content": msg}])
+def ask_slm(system_prompt, ocr_text):
+    response = ollama.chat(model=MODEL_NAME, messages=[
+        {
+            "role": system_prompt,
+            "content": system_prompt
+        }, {
+            "role": "user", 
+            "content": ocr_text
+        }])
     return response
 
 if __name__ == "__main__":
-    returnedResp = responseTest("List the best 5 cars of 2026");
+    returnedResp = responseTest("List the best 5 cars of 2026. Write only the names");
     print(returnedResp.message.content)
+
